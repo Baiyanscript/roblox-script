@@ -1,0 +1,14 @@
+local textChatService = game:GetService("TextChatService")
+local channel = textChatService.TextChannels.RBXGeneral
+
+local messages = {
+    "-gh 105900284766105 89011214394076 80591929991021 74841586768030 79723296413410 71673828053110 18626055142 18625377030 17314457081 17606680159",
+    "GG!!",
+    "-pd",
+    "-net"
+}
+
+for _, msg in ipairs(messages) do
+    channel:SendAsync(msg)
+    task.wait(0.5)
+end
