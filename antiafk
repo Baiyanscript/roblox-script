@@ -1,0 +1,248 @@
+local players = game:GetService("Players")
+local coreGui = game:GetService("CoreGui")
+local tweenService = game:GetService("TweenService")
+local virtualUser = game:GetService("VirtualUser")
+local statsService = game:GetService("Stats")
+local runService = game:GetService("RunService")
+local userInputService = game:GetService("UserInputService")
+
+if game:IsLoaded() then
+end
+
+local character
+
+repeat
+  wait()
+  local isLoaded = game:IsLoaded()
+
+  character = isLoaded
+  character = isLoaded and players and players.LocalPlayer and players.LocalPlayer.Character
+until character
+
+if getgenv().AntiAfkExecuted and thisoneissocoldww then
+  getgenv().AntiAfkExecuted = false
+  getgenv().timerRunning = false
+  coreGui.thisoneissocoldww:Destroy()
+end
+
+getgenv().AntiAfkExecuted = true
+
+local v1 = Instance.new("ScreenGui")
+v1.Name = "thisoneissocoldww"
+v1.Parent = coreGui
+v1.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+v1.ResetOnSpawn = false
+
+local madebybloodofbatus = Instance.new("Frame")
+madebybloodofbatus.Name = "madebybloodofbatus"
+madebybloodofbatus.Parent = v1
+madebybloodofbatus.BackgroundColor3 = Color3.fromRGB(18, 18, 20)
+madebybloodofbatus.BorderSizePixel = 0
+madebybloodofbatus.Position = UDim2.new(0.05, 0, 0.1, 0)
+madebybloodofbatus.Size = UDim2.new(0, 240, 0, 110)
+
+Instance.new("UICorner", madebybloodofbatus).CornerRadius = UDim.new(0, 8)
+
+local instance = Instance.new("UIStroke", madebybloodofbatus)
+instance.Color = Color3.fromRGB(55, 55, 60)
+instance.Thickness = 1
+
+local function makeTextLabel(madebybloodofbatus2, text, p1, p2, p3, p4, textSize, p5, color)
+  local instance2 = Instance.new("TextLabel", madebybloodofbatus2)
+  instance2.BackgroundTransparency = 1
+  instance2.BorderSizePixel = 0
+  instance2.Position = UDim2.new(0, p1, 0, p2)
+  instance2.Size = UDim2.new(0, p3, 0, p4)
+  instance2.Font = p5 and Enum.Font.GothamBold or Enum.Font.Gotham
+  instance2.Text = text
+  instance2.TextColor3 = color
+  instance2.TextSize = textSize
+  instance2.TextXAlignment = Enum.TextXAlignment.Left
+  instance2.TextYAlignment = Enum.TextYAlignment.Center
+
+  return instance2
+end
+
+local instance3 = Instance.new("Frame", madebybloodofbatus)
+instance3.BackgroundColor3 = Color3.fromRGB(80, 220, 120)
+instance3.BorderSizePixel = 0
+instance3.Position = UDim2.new(0, 12, 0, 14)
+instance3.Size = UDim2.new(0, 6, 0, 6)
+
+Instance.new("UICorner", instance3).CornerRadius = UDim.new(1, 0)
+
+makeTextLabel(
+  madebybloodofbatus, "Anti-AFK · by hassanxzayn", 24, 8, 200, 18, 11, false,
+  Color3.fromRGB(255, 255, 255)
+)
+
+local instance4 = Instance.new("TextButton", madebybloodofbatus)
+instance4.BackgroundTransparency = 1
+instance4.BorderSizePixel = 0
+instance4.Position = UDim2.new(1, -28, 0, 8)
+instance4.Size = UDim2.new(0, 20, 0, 20)
+instance4.Font = Enum.Font.GothamBold
+instance4.Text = "x"
+instance4.TextColor3 = Color3.fromRGB(150, 150, 160)
+instance4.TextSize = 18
+instance4.MouseEnter:Connect(function() instance4.TextColor3 = Color3.fromRGB(220, 65, 65) end)
+instance4.MouseLeave:Connect(function() instance4.TextColor3 = Color3.fromRGB(150, 150, 160) end)
+
+instance4.MouseButton1Click:Connect(function()
+  getgenv().AntiAfkExecuted = false
+  wait(0.05)
+  v1:Destroy()
+end)
+
+local instance5 = Instance.new("Frame", madebybloodofbatus)
+instance5.BackgroundColor3 = Color3.fromRGB(45, 45, 50)
+instance5.BorderSizePixel = 0
+instance5.Position = UDim2.new(0, 12, 0, 30)
+instance5.Size = UDim2.new(1, -24, 0, 1)
+
+makeTextLabel(
+  madebybloodofbatus, "PING", 12, 38, 72, 14, 9, false, Color3.fromRGB(160, 160, 175)
+)
+
+makeTextLabel(
+  madebybloodofbatus, "FPS", 92, 38, 72, 14, 9, false, Color3.fromRGB(160, 160, 175)
+)
+
+makeTextLabel(
+  madebybloodofbatus, "TIME", 162, 38, 72, 14, 9, false, Color3.fromRGB(160, 160, 175)
+)
+
+local textLabel = makeTextLabel(
+  madebybloodofbatus, "--", 12, 52, 72, 28, 14, true, Color3.fromRGB(255, 255, 255)
+)
+
+local textLabel2 = makeTextLabel(
+  madebybloodofbatus, "--", 92, 52, 72, 28, 14, true, Color3.fromRGB(255, 255, 255)
+)
+
+local textLabel3 = makeTextLabel(
+  madebybloodofbatus, "0:0:0", 162, 52, 72, 28, 12, true, Color3.fromRGB(255, 255, 255)
+)
+
+local instance6 = Instance.new("Frame", madebybloodofbatus)
+instance6.BackgroundColor3 = Color3.fromRGB(45, 45, 50)
+instance6.BorderSizePixel = 0
+instance6.Position = UDim2.new(0, 12, 0, 84)
+instance6.Size = UDim2.new(1, -24, 0, 1)
+
+makeTextLabel(
+  madebybloodofbatus, "follow @hassanxzyn on instagram", 12, 90, 220, 16, 11, false,
+  Color3.fromRGB(220, 220, 230)
+)
+
+spawn(function()
+  while instance3 and instance3.Parent do
+    tweenService:Create(instance3, TweenInfo.new(
+      0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut
+    ), { BackgroundColor3 = Color3.fromRGB(40, 160, 80) }):Play()
+
+    wait(0.9)
+
+    tweenService:Create(instance3, TweenInfo.new(
+      0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut
+    ), { BackgroundColor3 = Color3.fromRGB(80, 220, 120) }):Play()
+
+    wait(0.9)
+  end
+end)
+
+local inputBegan = madebybloodofbatus.InputBegan
+local v2, position, position2
+
+inputBegan:Connect(function(p6)
+  if p6.UserInputType == Enum.UserInputType.MouseButton1
+    or p6.UserInputType == Enum.UserInputType.Touch then
+    v2 = true
+    position = p6.Position
+    position2 = madebybloodofbatus.Position
+
+    p6.Changed:Connect(function()
+      if p6.UserInputState == Enum.UserInputState.End then
+        v2 = false
+      end
+    end)
+  end
+end)
+
+local inputChanged = madebybloodofbatus.InputChanged
+local v3
+
+inputChanged:Connect(function(p7)
+  if p7.UserInputType == Enum.UserInputType.MouseMovement
+    or p7.UserInputType == Enum.UserInputType.Touch then
+    v3 = p7
+  end
+end)
+
+userInputService.InputChanged:Connect(function(input)
+  if input == v3 and v2 then
+    local v4 = input.Position - position
+
+    tweenService:Create(madebybloodofbatus, TweenInfo.new(0.05, Enum.EasingStyle.Sine), {
+      Position = UDim2.new(
+        position2.X.Scale, position2.X.Offset + v4.X, position2.Y.Scale,
+        position2.Y.Offset + v4.Y
+      ),
+    }):Play()
+  end
+end)
+
+players.LocalPlayer.Idled:Connect(function()
+  virtualUser:CaptureController()
+  virtualUser:ClickButton2(Vector2.new())
+end)
+
+local v5 = tick()
+local v6 = {}
+
+runService.RenderStepped:Connect(function()
+  local v7 = tick()
+
+  for i = #v6, 1, -1 do
+    v6[i + 1] = v6[i] >= v7 - 1 and v6[i] or nil
+  end
+
+  v6[1] = v7
+  local v8 = tick() - v5 >= 1 and #v6 or #v6 / (tick() - v5)
+  textLabel2.Text = math.floor(v8)
+end)
+
+spawn(function()
+  while textLabel and textLabel.Parent do
+    local ok, result = pcall(function()
+      return statsService:FindFirstChild("PerformanceStats").Ping:GetValue()
+    end)
+
+    textLabel.Text = ok and math.floor(result) or "--"
+    wait(1)
+  end
+end)
+
+local v9 = 0
+local v10 = 0
+local count = 0
+getgenv().timerRunning = true
+
+while true do
+  if getgenv().timerRunning then
+    v10 = v10 + 1
+    wait(1)
+  end
+
+  if v10 >= 60 then
+    v10 = 0
+    v9 = v9 + 1
+  end
+
+  if v9 >= 60 then
+    count = count + 1
+    v9 = 0
+  end
+
+  textLabel3.Text = count .. ":" .. v9 .. ":" .. v10
+end
